@@ -1,0 +1,652 @@
+[
+  {
+    "id": "schimmel-bad",
+    "titel": "Schwarze Flecken im Bad",
+    "text": "Deine Mieterin schickt Fotos: Schimmel an der Badezimmerdecke. Ist es ein Lüftungsproblem – oder steckt ein Baumangel dahinter?",
+    "kategorie": "objekt",
+    "gewicht": 1.2,
+    "bedingung": { "vermietet": true, "zustandMax": 3, "einmalig": false, "cooldownMonate": 30 },
+    "optionen": [
+      { "text": "Auf richtiges Lüften verweisen", "effekt": { "familie": -1, "mieterKonflikt": 0.15 }, "arc": { "id": "schimmel-beobachtung", "titel": "Schimmelursache klären", "nachMonaten": 3, "folgeEventId": "arc-schimmel-pruefung", "entscheidung": "Lüften" }, "folge": "Kostet nichts, aber die Ursache kommt in drei Monaten erneut auf den Tisch." },
+      { "text": "Fachbetrieb beauftragen (ca. 1.800 €)", "effekt": { "cash": -1800, "zustand": 1, "mieterZufriedenheit": 0.15 }, "arc": { "id": "schimmel-nachsorge", "titel": "Schimmelsanierung nachhalten", "nachMonaten": 6, "folgeEventId": "arc-schimmel-nachsorge", "entscheidung": "Fachbetrieb" }, "folge": "Sauber saniert; in sechs Monaten wird gemeinsam nachkontrolliert." }
+    ]
+  },
+  {
+    "id": "heizung-winter",
+    "titel": "Heizung fällt im Januar aus",
+    "text": "Mitten im Winter streikt die Therme. Die Mieter frieren und rufen täglich an.",
+    "kategorie": "objekt",
+    "gewicht": 1.3,
+    "bedingung": { "vermietet": true, "jahreszeit": "winter", "einmalig": false, "cooldownMonate": 40 },
+    "optionen": [
+      { "text": "Notdienst sofort (teuer, ca. 3.200 €)", "effekt": { "cash": -3200, "mieterZufriedenheit": 0.2 }, "folge": "Am selben Tag warm – die Mieter danken es dir." },
+      { "text": "Günstigen Termin in zwei Wochen (ca. 1.900 €)", "effekt": { "cash": -1900, "mieterKonflikt": 0.3, "familie": -2 }, "folge": "Du sparst, aber zwei Wochen Ärger und eine Mietminderung drohen." }
+    ]
+  },
+  {
+    "id": "gute-mieterin-reduktion",
+    "titel": "Zuverlässige Mieterin bittet um Nachlass",
+    "text": "Deine langjährige Mieterin hat den Job verloren und bittet um drei Monate reduzierte Miete, bis sie wieder Fuß gefasst hat.",
+    "kategorie": "mieter",
+    "gewicht": 1.0,
+    "bedingung": { "vermietet": true, "einmalig": false, "cooldownMonate": 48 },
+    "optionen": [
+      { "text": "Für drei Monate um 30 % senken", "effekt": { "cash": -600, "mieterZufriedenheit": 0.4, "familie": 2 }, "folge": "Sie ist zutiefst dankbar und bleibt dir treu." },
+      { "text": "Freundlich, aber bei der Miete bleiben", "effekt": { "mieterKonflikt": 0.35 }, "folge": "Verständnis ja, Nachlass nein – die Beziehung kühlt ab." }
+    ]
+  },
+  {
+    "id": "weg-dach",
+    "titel": "Eigentümerversammlung: Dachsanierung",
+    "text": "Die WEG stimmt über eine Dachsanierung ab. Als Miteigentümer trägst du deinen Anteil an der Sonderumlage.",
+    "kategorie": "objekt",
+    "gewicht": 1.0,
+    "bedingung": { "brauchtObjekt": true, "einmalig": false, "cooldownMonate": 60 },
+    "optionen": [
+      { "text": "Zustimmen (Anteil ca. 4.500 €)", "effekt": { "cash": -4500, "zustand": 1 }, "folge": "Das Haus bleibt in Schuss – und dein Objekt gewinnt." },
+      { "text": "Dagegen stimmen und aufschieben", "effekt": { "familie": -1 }, "folge": "Diesmal gespart. Aber das Dach wird nicht jünger." }
+    ]
+  },
+  {
+    "id": "schwarzarbeit",
+    "titel": "Handwerker bietet Barzahlung an",
+    "text": "Für eine anstehende Reparatur bietet dir ein Handwerker einen kräftigen Rabatt gegen Bargeld – ohne Rechnung.",
+    "kategorie": "objekt",
+    "gewicht": 0.9,
+    "bedingung": { "brauchtObjekt": true, "einmalig": true },
+    "optionen": [
+      { "text": "Annehmen (ca. 900 € statt 1.500 €)", "effekt": { "cash": -900, "familie": -2 }, "folge": "Günstig – aber keine Gewährleistung, kein gutes Gefühl." },
+      { "text": "Ordentlich mit Rechnung (ca. 1.500 €)", "effekt": { "cash": -1500 }, "folge": "Teurer, aber mit Rechnung und Gewährleistung sauber dokumentiert." }
+    ]
+  },
+  {
+    "id": "wasserschaden",
+    "titel": "Wasserschaden aus der Wohnung darüber",
+    "text": "Aus der Wohnung über deinem Objekt tritt Wasser aus. Deine Decke ist betroffen, die Versicherung zickt.",
+    "kategorie": "objekt",
+    "gewicht": 1.0,
+    "bedingung": { "brauchtObjekt": true, "einmalig": false, "cooldownMonate": 36 },
+    "optionen": [
+      { "text": "Selbst zügig reparieren (ca. 2.200 €)", "effekt": { "cash": -2200, "zustand": 0 }, "folge": "Schnell erledigt, Streit mit der Nachbar-WEG vermieden." },
+      { "text": "Auf Kostenübernahme pochen (Nerven, Zeit)", "effekt": { "cash": -700, "familie": -3 }, "folge": "Am Ende zahlst du weniger, aber der Papierkrieg zehrt." }
+    ]
+  },
+  {
+    "id": "mietnomade-verdacht",
+    "titel": "Mieter zahlt zum zweiten Mal nicht",
+    "text": "Ein Mieter ist erneut im Rückstand. Reden oder Druck machen?",
+    "kategorie": "mieter",
+    "gewicht": 0.9,
+    "bedingung": { "vermietet": true, "einmalig": false, "cooldownMonate": 30 },
+    "optionen": [
+      { "text": "Gespräch und Ratenplan anbieten", "effekt": { "cash": -300, "mieterZufriedenheit": 0.2 }, "folge": "Kostet kurzfristig, rettet aber oft das Mietverhältnis." },
+      { "text": "Anwaltliche Mahnung schicken", "effekt": { "cash": -250, "mieterKonflikt": 0.4 }, "folge": "Klare Kante – riskiert aber die Kündigung durch den Mieter." }
+    ]
+  },
+  {
+    "id": "offmarket-deal",
+    "titel": "Off-Market-Angebot mit dünnen Unterlagen",
+    "text": "Ein Bekannter bietet dir ein Objekt unter der Hand an – günstig, aber mit lückenhaften Unterlagen.",
+    "kategorie": "haushalt",
+    "gewicht": 0.7,
+    "bedingung": { "einmalig": true },
+    "optionen": [
+      { "text": "Finger weg ohne saubere Papiere", "effekt": { "familie": 1 }, "folge": "Diszipliniert. Manche Deals sind zu schön." },
+      { "text": "Anzahlung leisten, um es zu sichern (2.000 €)", "effekt": { "cash": -2000, "familie": 3 }, "folge": "Riskant – aber die Familie honoriert, dass ihr die Chance gemeinsam prüft." }
+    ]
+  },
+  {
+    "id": "energie-foerderung",
+    "titel": "Förderprogramm für Sanierung",
+    "text": "Ein neues Förderprogramm bezuschusst energetische Maßnahmen – aber nur mit Antrag und etwas Bürokratie.",
+    "kategorie": "objekt",
+    "gewicht": 0.8,
+    "bedingung": { "brauchtObjekt": true, "einmalig": true },
+    "optionen": [
+      { "text": "Antrag stellen (Zeit, aber Zuschuss)", "effekt": { "cash": 2500, "familie": -1 }, "folge": "Papierkram, aber der Zuschuss landet auf dem Konto." },
+      { "text": "Zu aufwendig, sein lassen", "effekt": {}, "folge": "Nichts gewonnen, nichts verloren." }
+    ]
+  },
+  {
+    "id": "nachbarschaftsstreit",
+    "titel": "Lärmstreit im Haus",
+    "text": "Zwei Parteien im Haus streiten über Lärm, deine Mieterin sitzt zwischen den Stühlen und droht mit Auszug.",
+    "kategorie": "mieter",
+    "gewicht": 0.8,
+    "bedingung": { "vermietet": true, "einmalig": false, "cooldownMonate": 40 },
+    "optionen": [
+      { "text": "Vermitteln und Hausordnung schärfen", "effekt": { "familie": -1, "mieterZufriedenheit": 0.2 }, "arc": { "id": "nachbarschaft-vermittlung", "titel": "Hausfrieden stabilisieren", "nachMonaten": 6, "folgeEventId": "arc-nachbarschaft-ruhig", "entscheidung": "Vermittlung" }, "folge": "Etwas Aufwand; in sechs Monaten zeigt sich, ob die Vereinbarung trägt." },
+      { "text": "Raushalten, ist nicht dein Problem", "effekt": { "mieterKonflikt": 0.3 }, "arc": { "id": "nachbarschaft-eskalation", "titel": "Lärmstreit beobachten", "nachMonaten": 3, "folgeEventId": "arc-nachbarschaft-eskalation", "entscheidung": "Raushalten" }, "folge": "Bequem – aber der Konflikt kann in drei Monaten eskalieren." }
+    ]
+  },
+  {
+    "id": "modernisierung-umlage",
+    "titel": "Modernisierung mit Umlagechance",
+    "text": "Du könntest neue Fenster einbauen und einen Teil der Kosten auf die Miete umlegen.",
+    "kategorie": "objekt",
+    "gewicht": 0.8,
+    "bedingung": { "vermietet": true, "einmalig": false, "cooldownMonate": 60 },
+    "optionen": [
+      { "text": "Modernisieren und umlegen", "effekt": { "cash": -12000, "zustand": 1, "miete": 40, "mieterKonflikt": 0.2 }, "folge": "Wertsteigerung und mehr Miete – teuer, und der Mieter murrt etwas." },
+      { "text": "Alles beim Alten lassen", "effekt": {}, "folge": "Kein Aufwand, keine Veränderung." }
+    ]
+  },
+  {
+    "id": "graffiti",
+    "titel": "Graffiti an der Fassade",
+    "text": "Über Nacht wurde die Hausfassade besprüht. Die WEG fragt, ob schnell oder billig entfernt werden soll.",
+    "kategorie": "objekt",
+    "gewicht": 0.7,
+    "bedingung": { "brauchtObjekt": true, "einmalig": false, "cooldownMonate": 36 },
+    "optionen": [
+      { "text": "Sofort professionell entfernen (Anteil 400 €)", "effekt": { "cash": -400 }, "folge": "Schnell weg, das Haus sieht wieder ordentlich aus." },
+      { "text": "Erstmal so lassen", "effekt": { "familie": -1 }, "folge": "Gespart, aber es sieht ungepflegt aus." }
+    ]
+  },
+  {
+    "id": "auto-kaputt",
+    "titel": "Motorschaden am Familienauto",
+    "text": "Die Werkstatt meldet einen Motorschaden. Die Auto-Pauschale deckt Anschaffung, laufende Kosten und planmäßigen Wertverlust, aber keinen vorzeitigen Schaden.",
+    "kategorie": "haushalt",
+    "gewicht": 1.0,
+    "bedingung": { "einmalig": false, "cooldownMonate": 96, "autoVorhanden": true },
+    "optionen": [
+      { "text": "Reparieren lassen (ca. 3.500 €)", "effekt": { "cash": -3500 }, "folge": "Das Auto läuft wieder; die Monatspauschale bleibt unverändert." },
+      { "text": "Vorzeitig ersetzen (ca. 7.000 € Mehrkosten)", "effekt": { "cash": -7000, "familie": 1 }, "folge": "Ein verlässlicher Gebrauchter; der Restwert des alten Wagens ist bereits verrechnet." }
+    ]
+  },
+  {
+    "id": "eigenbedarf-vermieter",
+    "titel": "Eigenbedarf: Euer Vermieter kündigt",
+    "text": "Euer Vermieter meldet Eigenbedarf für eure Wohnung an. Nach der Kündigungsfrist müsst ihr ausziehen; ein neuer Vertrag liegt beim heutigen Mietniveau.",
+    "kategorie": "haushalt",
+    "gewicht": 0.6,
+    "bedingung": { "einmalig": false, "cooldownMonate": 120, "nurMieter": true },
+    "optionen": [
+      { "text": "Gleich große Wohnung suchen (ca. 5.000 € Umzug, Miete +15 %)", "effekt": { "cash": -5000, "familie": -4, "haushaltsMiete": 0.15 }, "folge": "Gleiche Größe, neue Nachbarschaft; der neue Vertrag kostet spürbar mehr." },
+      { "text": "Kleiner wohnen (ca. 3.500 € Umzug, Miete bleibt)", "effekt": { "cash": -3500, "familie": -8 }, "folge": "Die Miete bleibt im Rahmen, aber es wird enger und der Alltag holpriger." }
+    ]
+  },
+  {
+    "id": "job-angebot",
+    "titel": "Jobwechsel mit Bonus, aber mehr Stress",
+    "text": "Einer von euch bekommt ein Jobangebot mit Wechselbonus – aber auch deutlich mehr Verantwortung und Reisen. Das Modell verbucht nur den Bonus, keine dauerhafte Gehaltsänderung.",
+    "kategorie": "haushalt",
+    "gewicht": 0.8,
+    "bedingung": { "einmalig": true, "vorRuhestand": true },
+    "optionen": [
+      { "text": "Annehmen (4.000 € Wechselbonus, mehr Stress)", "effekt": { "cash": 4000, "familie": -4 }, "folge": "Der Einmalbonus landet auf dem Konto; die Umstellung belastet die Familie." },
+      { "text": "Ablehnen, Balance halten", "effekt": { "familie": 3 }, "folge": "Kein Bonus, dafür bleibt der vertraute Familienrhythmus." }
+    ]
+  },
+  {
+    "id": "elternzeit",
+    "titel": "Wunsch nach einer Auszeit",
+    "text": "Ihr überlegt, ob eine/r von euch für ein paar Monate kürzertritt, um mehr für die Kinder da zu sein.",
+    "kategorie": "haushalt",
+    "gewicht": 0.7,
+    "bedingung": { "einmalig": true, "vorRuhestand": true, "kindAlterMax": 12 },
+    "optionen": [
+      { "text": "Auszeit nehmen (weniger Einkommen)", "effekt": { "cash": -3500, "familie": 5 }, "folge": "Finanziell ein Einschnitt, für die Familie ein Geschenk." },
+      { "text": "Weiter Vollgas arbeiten", "effekt": { "familie": -2 }, "folge": "Das Einkommen bleibt, die Sehnsucht auch." }
+    ]
+  },
+  {
+    "id": "kind-zahnspange",
+    "titel": "Zahnspange für das ältere Kind",
+    "text": "Der Kieferorthopäde empfiehlt eine Zahnspange. Die Kasse zahlt nur einen Teil.",
+    "kategorie": "kind",
+    "gewicht": 1.0,
+    "bedingung": { "einmalig": true, "kindAlterMin": 9, "kindAlterMax": 15 },
+    "optionen": [
+      { "text": "Beste Versorgung zahlen (ca. 2.400 €)", "effekt": { "cash": -2400, "familie": 2 }, "folge": "Ein schönes Lächeln ist es euch wert." },
+      { "text": "Nur die Kassenleistung", "effekt": { "cash": -300, "familie": -1 }, "folge": "Reicht medizinisch, aber ihr habt ein leises schlechtes Gewissen." }
+    ]
+  },
+  {
+    "id": "kind-klassenfahrt",
+    "titel": "Auslands-Klassenfahrt",
+    "text": "Ein Kind möchte unbedingt mit auf die teure Klassenfahrt ins Ausland.",
+    "kategorie": "kind",
+    "gewicht": 0.9,
+    "bedingung": { "einmalig": true, "kindAlterMin": 12, "kindAlterMax": 18 },
+    "optionen": [
+      { "text": "Mitfahren lassen (ca. 800 €)", "effekt": { "cash": -800, "familie": 3 }, "folge": "Strahlende Augen und viele Geschichten danach." },
+      { "text": "Diesmal nicht", "effekt": { "familie": -3 }, "folge": "Enttäuschung am Küchentisch." }
+    ]
+  },
+  {
+    "id": "zins-anschluss-angebot",
+    "titel": "Bank bietet Anschlussfinanzierungs-Check",
+    "text": "Deine Bank bietet ein frühes Beratungsgespräch zur Anschlussfinanzierung an. Eine konkrete Zinsänderung entsteht daraus in diesem vereinfachten Modell noch nicht.",
+    "kategorie": "haushalt",
+    "gewicht": 0.6,
+    "bedingung": { "brauchtObjekt": true, "einmalig": true },
+    "optionen": [
+      { "text": "Beratung und Unterlagencheck buchen (600 €)", "effekt": { "cash": -600, "familie": 1 }, "arc": { "id": "zinsplanung", "titel": "Anschlussfinanzierung vorbereiten", "nachMonaten": 12, "folgeEventId": "arc-zinsplanung", "entscheidung": "Beratung" }, "folge": "Der Kredit bleibt unverändert; in zwölf Monaten folgt eine konkrete Reserveentscheidung." },
+      { "text": "Noch nicht prüfen", "effekt": {}, "folge": "Keine Gebühr und keine Änderung am Kredit." }
+    ]
+  },
+  {
+    "id": "leerstand-anfrage",
+    "titel": "Kurzfristige Zwischenmiete angeboten",
+    "text": "Für dein leerstehendes Objekt fragt jemand eine möblierte Zwischenmiete für sechs Monate an.",
+    "kategorie": "objekt",
+    "gewicht": 0.8,
+    "bedingung": { "brauchtObjekt": true, "einmalig": false, "cooldownMonate": 24 },
+    "optionen": [
+      { "text": "Annehmen – etwas Miete ist besser als keine", "effekt": { "cash": 2400, "familie": -1 }, "folge": "Die sechs Monate sind als einmalige Pauschale zusammengefasst; danach bleibt das Objekt im Modell frei." },
+      { "text": "Lieber sauber neu vermieten", "effekt": {}, "folge": "Du wartest auf den richtigen Dauermieter." }
+    ]
+  },
+  {
+    "id": "versicherung-anpassung",
+    "titel": "Nachforderung der Gebäudeversicherung",
+    "text": "Die Wohngebäudeversicherung schickt wegen der Schadenentwicklung eine Nachforderung. Tarif prüfen oder direkt akzeptieren?",
+    "kategorie": "objekt",
+    "gewicht": 0.7,
+    "bedingung": { "brauchtObjekt": true, "einmalig": false, "cooldownMonate": 60 },
+    "optionen": [
+      { "text": "Tarif prüfen und Nachforderung drücken (150 €)", "effekt": { "cash": -150, "familie": -1 }, "folge": "Papierkram, aber die aktuelle Nachforderung fällt kleiner aus." },
+      { "text": "Direkt akzeptieren (300 €)", "effekt": { "cash": -300 }, "folge": "Sofort erledigt; das Modell verbucht nur diese Nachforderung." }
+    ]
+  },
+  {
+    "id": "mieter-verbesserung",
+    "titel": "Mieter will auf eigene Kosten verbessern",
+    "text": "Dein handwerklich begabter Mieter möchte die Küche selbst aufwerten – wenn du das Material zahlst.",
+    "kategorie": "mieter",
+    "gewicht": 0.8,
+    "bedingung": { "vermietet": true, "einmalig": false, "cooldownMonate": 48 },
+    "optionen": [
+      { "text": "Material zahlen (ca. 1.200 €)", "effekt": { "cash": -1200, "miete": 15, "mieterZufriedenheit": 0.3 }, "folge": "Eine kleine Aufwertung – der Mieter bindet sich und akzeptiert etwas mehr Miete." },
+      { "text": "Dankend ablehnen", "effekt": { "mieterKonflikt": 0.1 }, "folge": "Kein Risiko, aber eine verpasste Chance." }
+    ]
+  },
+  {
+    "id": "muellproblem",
+    "titel": "Sperrmüll im Hof",
+    "text": "Immer wieder landet Sperrmüll im Hof. Die WEG diskutiert über eine Kameralösung.",
+    "kategorie": "objekt",
+    "gewicht": 0.6,
+    "bedingung": { "brauchtObjekt": true, "einmalig": true },
+    "optionen": [
+      { "text": "Für eine ordentliche Lösung stimmen (Anteil 250 €)", "effekt": { "cash": -250, "zustand": 0 }, "folge": "Der akute Sperrmüll wird beseitigt; ein dauerhafter Bonus entsteht nicht." },
+      { "text": "Dagegen – zu viel Aufhebens", "effekt": { "familie": -1 }, "folge": "Heute gespart, dafür bleibt der Ärger in Erinnerung." }
+    ]
+  },
+  {
+    "id": "steuer-nachzahlung",
+    "titel": "Überraschende Steuernachzahlung",
+    "text": "Das Finanzamt meldet sich mit einer kleinen Nachzahlung aus dem Vorjahr.",
+    "kategorie": "haushalt",
+    "gewicht": 0.7,
+    "bedingung": { "einmalig": false, "cooldownMonate": 60 },
+    "optionen": [
+      { "text": "Zahlen und abhaken", "effekt": { "cash": -1400 }, "folge": "Ärgerlich, aber erledigt." },
+      { "text": "Einspruch mit Steuerberater (Gebühr, evtl. weniger)", "effekt": { "cash": -800, "familie": -1 }, "folge": "Etwas weniger Nachzahlung, etwas mehr Aufwand." }
+    ]
+  },
+  {
+    "id": "wohnung-einbruch",
+    "titel": "Einbruch im Objekt",
+    "text": "In deine leerstehende Wohnung wurde eingebrochen, ein Fenster ist beschädigt.",
+    "kategorie": "objekt",
+    "gewicht": 0.6,
+    "bedingung": { "brauchtObjekt": true, "einmalig": false, "cooldownMonate": 48 },
+    "optionen": [
+      { "text": "Fenster sichern und reparieren (ca. 1.100 €)", "effekt": { "cash": -1100, "zustand": 0 }, "folge": "Wieder sicher, kein Dauerschaden." },
+      { "text": "Nur notdürftig vernageln", "effekt": { "cash": -150, "zustand": -1, "familie": -1 }, "folge": "Billig, aber das Objekt leidet und wirkt unsicher." }
+    ]
+  },
+  {
+    "id": "nachbar-verkauf",
+    "titel": "Nachbarwohnung wird verkauft",
+    "text": "Im selben Haus steht eine Wohnung zum Verkauf. Willst du dein Engagement im Haus ausbauen?",
+    "kategorie": "objekt",
+    "gewicht": 0.5,
+    "bedingung": { "brauchtObjekt": true, "einmalig": true },
+    "optionen": [
+      { "text": "Unterlagen reservieren und prüfen (500 €)", "effekt": { "cash": -500, "familie": 2 }, "folge": "Ihr prüft die Gelegenheit kontrolliert; daraus entsteht nicht automatisch ein neues Listing." },
+      { "text": "Kein zusätzliches Klumpenrisiko", "effekt": {}, "folge": "Diszipliniert gestreut bleibt gestreut." }
+    ]
+  },
+  {
+    "id": "arc-schimmel-pruefung",
+    "titel": "Schimmel: Ursache weiter sichtbar",
+    "text": "Drei Monate nach dem Lüftungshinweis sind erneut Flecken zu sehen. Jetzt ist klar: Nur Verhalten zu vermuten reicht nicht.",
+    "kategorie": "objekt",
+    "gewicht": 0,
+    "bedingung": { "nurArc": true },
+    "optionen": [
+      { "text": "Baugutachten und Sanierung (2.700 €)", "effekt": { "cash": -2700, "zustand": 1, "mieterZufriedenheit": 0.25 }, "folge": "Die Ursache wird beseitigt; die Verzögerung war teurer als die frühe Sanierung." },
+      { "text": "Nur oberflächlich behandeln (500 €)", "effekt": { "cash": -500, "mieterKonflikt": 0.35, "zustand": -1 }, "folge": "Kurzfristig günstiger, aber Zustand und Mietverhältnis leiden." }
+    ]
+  },
+  {
+    "id": "arc-schimmel-nachsorge",
+    "titel": "Schimmel: Nachkontrolle",
+    "text": "Die Fachsanierung hält. Die Mieterin bittet noch um eine gemeinsame Feuchtemessung und klare Lüftungsinformation.",
+    "kategorie": "mieter",
+    "gewicht": 0,
+    "bedingung": { "nurArc": true },
+    "optionen": [
+      { "text": "Nachkontrolle dokumentieren (350 €)", "effekt": { "cash": -350, "mieterZufriedenheit": 0.15 }, "folge": "Sauber abgeschlossen und für beide Seiten dokumentiert." },
+      { "text": "Ohne weiteren Termin abschließen", "effekt": {}, "folge": "Die Sanierung bleibt erfolgreich, aber ohne zusätzliche Beziehungspflege." }
+    ]
+  },
+  {
+    "id": "arc-nachbarschaft-ruhig",
+    "titel": "Hausordnung trägt",
+    "text": "Die Vermittlung hat den Lärm reduziert. Für dauerhaften Frieden schlägt die Verwaltung eine moderierte Hausrunde vor.",
+    "kategorie": "mieter",
+    "gewicht": 0,
+    "bedingung": { "nurArc": true },
+    "optionen": [
+      { "text": "Moderierte Hausrunde mittragen (600 €)", "effekt": { "cash": -600, "mieterZufriedenheit": 0.2, "familie": -1 }, "folge": "Mehr Aufwand, dafür stabilisiert sich das Mietverhältnis." },
+      { "text": "Beim erreichten Stand belassen", "effekt": {}, "folge": "Der akute Konflikt ist beendet; weitere Kosten entstehen nicht." }
+    ]
+  },
+  {
+    "id": "arc-nachbarschaft-eskalation",
+    "titel": "Lärmstreit eskaliert",
+    "text": "Der Konflikt ist lauter geworden. Deine Mieterin verlangt jetzt eine klare Reaktion oder kündigt.",
+    "kategorie": "mieter",
+    "gewicht": 0,
+    "bedingung": { "nurArc": true },
+    "optionen": [
+      { "text": "Mediation und Rechtsberatung (1.200 €)", "effekt": { "cash": -1200, "mieterZufriedenheit": 0.25, "familie": -2 }, "folge": "Teuer und anstrengend, aber das Mietverhältnis bleibt bestehen." },
+      { "text": "Kündigung akzeptieren", "effekt": { "auszug": true }, "folge": "Der Streit endet für die Mieterin; das Objekt fällt in Leerstand." }
+    ]
+  },
+  {
+    "id": "arc-zinsplanung",
+    "titel": "Anschlussfinanzierung: Reserveentscheidung",
+    "text": "Ein Jahr nach dem Unterlagencheck ist die Restschuld klarer. Ihr könnt jetzt sondertilgen oder Liquidität für die spätere Anschlussrate halten.",
+    "kategorie": "haushalt",
+    "gewicht": 0,
+    "bedingung": { "nurArc": true },
+    "optionen": [
+      { "text": "5.000 € sondertilgen", "effekt": { "sondertilgung": 5000 }, "folge": "Tagesgeld und Restschuld sinken um denselben Betrag; die laufende Rate bleibt bis zur Anschlussfinanzierung gleich." },
+      { "text": "Liquidität als Zinsreserve behalten", "effekt": { "familie": 1 }, "folge": "Die Restschuld bleibt, aber der Puffer steht für die spätere Rate bereit." }
+    ]
+  },
+  {
+    "id": "auftakt-erste-schritte",
+    "titel": "Der erste Monat ist vorbei",
+    "text": "Noch gehört dir keine Wohnung. Das Tagesgeld liegt bereit, der Markt zeigt Angebote in mehreren Städten. Wie willst du anfangen?",
+    "kategorie": "auftakt",
+    "bedingung": { "auftaktMonat": 2, "einmalig": true },
+    "optionen": [
+      { "text": "Erst in Ruhe den Markt sichten", "effekt": {}, "folge": "Angebote zu vergleichen kostet nichts und schärft den Blick für einen fairen Preis." },
+      { "text": "Gezielt die eigene Region prüfen", "effekt": {}, "folge": "In vertrauter Lage lassen sich Miete und Nachfrage leichter einschätzen." }
+    ]
+  },
+  {
+    "id": "auftakt-puffer",
+    "titel": "Wie viel Sicherheit willst du behalten?",
+    "text": "Ein Kauf bindet Eigenkapital und Zeit. Zu wenig Puffer macht jeden Rückschlag teuer; zu viel Puffer lässt Kapital ungenutzt auf dem Tagesgeld liegen.",
+    "kategorie": "auftakt",
+    "bedingung": { "auftaktMonat": 5, "einmalig": true },
+    "optionen": [
+      { "text": "Erst einen soliden Puffer aufbauen", "effekt": {}, "folge": "Liquidität trägt durch Leerstand und Reparaturen — dafür wächst Tagesgeld kaum." },
+      { "text": "Bald investieren, sobald etwas passt", "effekt": {}, "folge": "Ein früher Einstieg nutzt Zeit — dafür bleibt weniger Reserve für Überraschungen." }
+    ]
+  },
+  {
+    "id": "auftakt-entscheidung",
+    "titel": "Noch keine Wohnung gekauft",
+    "text": "Beobachten ist Teil der Strategie. Aber ob sich eine Rechnung trägt, zeigt am Ende nur ein echtes Angebot. Ein Exposé führt Prüfschritte, Finanzierung und laufende Kosten vor dem Gebot zusammen.",
+    "kategorie": "auftakt",
+    "bedingung": { "auftaktMonat": 9, "einmalig": true },
+    "optionen": [
+      { "text": "Ein konkretes Angebot ernsthaft prüfen", "effekt": {}, "folge": "Anlass, Prüfung, Entscheidung, Wirkung: Due Diligence senkt das Risiko — nie auf null." },
+      { "text": "Weiter sparen und beobachten", "effekt": {}, "folge": "Auch bewusst zu warten ist eine Entscheidung; der Markt öffnet regelmäßig neue Chancen." }
+    ]
+  },
+  {
+    "id": "zahnersatz",
+    "titel": "Eine Krone steht an",
+    "text": "Beim Zahnarzt ist eine Krone fällig. Die Kasse zahlt den Festzuschuss, der Eigenanteil hängt vom Material ab.",
+    "kategorie": "haushalt",
+    "gewicht": 0.6,
+    "bedingung": { "einmalig": false, "cooldownMonate": 120 },
+    "optionen": [
+      {"text": "Vollkeramik, hält lange", "effekt": {"cash": -2200}, "folge": "Teurer, dafür ist das Thema für viele Jahre erledigt."},
+      {"text": "Regelversorgung", "effekt": {"cash": -700, "familie": -1}, "folge": "Günstig und solide, aber sichtbar und weniger komfortabel."}
+    ]
+  },
+  {
+    "id": "waschmaschine",
+    "titel": "Die Waschmaschine streikt",
+    "text": "Die Waschmaschine pumpt nicht mehr ab. Der Kundendienst kommt frühestens in neun Tagen.",
+    "kategorie": "haushalt",
+    "gewicht": 0.8,
+    "bedingung": { "einmalig": false, "cooldownMonate": 84 },
+    "optionen": [
+      {"text": "Neues Gerät liefern lassen", "effekt": {"cash": -650}, "folge": "Morgen läuft wieder alles; das alte Gerät nimmt der Händler mit."},
+      {"text": "Reparatur abwarten", "effekt": {"cash": -220, "familie": -2}, "folge": "Deutlich billiger, aber eine Woche Waschsalon und Wäscheberge."}
+    ]
+  },
+  {
+    "id": "familienfeier",
+    "titel": "Hochzeit im Freundeskreis",
+    "text": "Gute Freunde heiraten, 600 km entfernt, mit zwei Übernachtungen. Ihr seid fest eingeplant.",
+    "kategorie": "haushalt",
+    "gewicht": 0.7,
+    "bedingung": { "einmalig": false, "cooldownMonate": 48 },
+    "optionen": [
+      {"text": "Hinfahren und mitfeiern", "effekt": {"cash": -900, "familie": 3}, "folge": "Ein langes Wochenende, das noch lange nachklingt."},
+      {"text": "Absagen und ein Geschenk schicken", "effekt": {"cash": -150, "familie": -1}, "folge": "Vernünftig fürs Budget; die Enttäuschung bleibt kurz spürbar."}
+    ]
+  },
+  {
+    "id": "pflege-eltern",
+    "titel": "Ein Elternteil braucht Hilfe",
+    "text": "Nach einem Sturz kommt ein Elternteil aus der Klinik nach Hause. Für etwa drei Monate braucht es Unterstützung im Alltag.",
+    "kategorie": "haushalt",
+    "gewicht": 0.5,
+    "bedingung": { "einmalig": true, "vorRuhestand": true },
+    "optionen": [
+      {"text": "Pflegedienst zuzahlen", "effekt": {"cash": -3600, "familie": -1}, "folge": "Professionell versorgt; euer Alltag bleibt weitgehend stabil."},
+      {"text": "Kurzzeitpflege und Besuche", "effekt": {"cash": -2200, "familie": -3}, "folge": "Ein Mittelweg: weniger Kosten, aber viele Fahrten und Absprachen."},
+      {"text": "Selbst übernehmen mit Urlaub und Überstundenabbau", "effekt": {"cash": -600, "familie": -5}, "folge": "Kaum Kosten, aber drei sehr anstrengende Monate für alle."}
+    ]
+  },
+  {
+    "id": "erbschaft-klein",
+    "titel": "Ein kleines Erbe",
+    "text": "Eine Großtante hinterlässt testamentarisch einen Betrag von 9.000 €. Die Geschwister gehen leer aus und erwarten eine faire Lösung.",
+    "kategorie": "haushalt",
+    "gewicht": 0.3,
+    "bedingung": { "einmalig": true },
+    "optionen": [
+      {"text": "Nach Testament annehmen", "effekt": {"cash": 9000, "familie": -2}, "folge": "Rechtlich klar; bei Familienfeiern bleibt es eine Weile kühl."},
+      {"text": "Freiwillig mit den Geschwistern teilen", "effekt": {"cash": 5000, "familie": 2}, "folge": "Weniger Geld, dafür bleibt das Verhältnis entspannt."}
+    ]
+  },
+  {
+    "id": "lastenrad-gestohlen",
+    "titel": "Das Rad ist weg",
+    "text": "Das Fahrrad für Einkauf und Arbeitsweg ist trotz Schloss aus dem Hof verschwunden. Die Hausratversicherung deckt nur einen Teil.",
+    "kategorie": "haushalt",
+    "gewicht": 0.6,
+    "bedingung": { "einmalig": false, "cooldownMonate": 72 },
+    "optionen": [
+      {"text": "Gebraucht ersetzen", "effekt": {"cash": -700}, "folge": "Nach einer Woche ist der Alltag wieder wie vorher."},
+      {"text": "Vorerst ohne Rad", "effekt": {"cash": -120, "familie": -2}, "folge": "Spart Geld, kostet aber jeden Tag Zeit und Nerven."}
+    ]
+  },
+  {
+    "id": "familie-umzugshilfe",
+    "titel": "Bitte um Umzugshilfe",
+    "text": "Jüngere Verwandte ziehen mit Kind in eine größere Wohnung und fragen, ob ihr bei Kaution und Umzug helfen könnt.",
+    "kategorie": "haushalt",
+    "gewicht": 0.8,
+    "bedingung": { "einmalig": false, "cooldownMonate": 60, "nachRuhestand": true },
+    "optionen": [
+      {"text": "Kaution und Umzug übernehmen", "effekt": {"cash": -4000, "familie": 4}, "folge": "Großzügig; die Dankbarkeit ist echt, das Depot spürt es."},
+      {"text": "Mit Zeit helfen, nicht mit Geld", "effekt": {"familie": 1}, "folge": "Kisten tragen statt Geld geben: kostet nichts, hilft trotzdem."}
+    ]
+  },
+  {
+    "id": "bad-barrierearm",
+    "titel": "Das Bad wird mühsam",
+    "text": "Die Badewanne wird im Alter zur Hürde. Eine bodengleiche Dusche ist möglich; Zuschüsse gibt es nur mit Pflegegrad.",
+    "kategorie": "haushalt",
+    "kostenAmEigenheim": true,
+    "gewicht": 0.8,
+    "bedingung": { "einmalig": true, "nachRuhestand": true },
+    "optionen": [
+      {"text": "Jetzt barrierearm umbauen", "effekt": {"cash": -7000, "familie": 3}, "folge": "Teuer, aber der Alltag bleibt für viele Jahre sicher und selbstständig."},
+      {"text": "Haltegriffe und Wannenlift", "effekt": {"cash": -900, "familie": -1}, "folge": "Eine günstige Übergangslösung mit spürbaren Abstrichen."}
+    ]
+  },
+  {
+    "id": "reise-ruhestand",
+    "titel": "Gemeinsame Reise",
+    "text": "Freunde planen im Ruhestand eine dreiwöchige Reise und fragen, ob ihr mitkommt.",
+    "kategorie": "haushalt",
+    "gewicht": 0.7,
+    "bedingung": { "einmalig": false, "cooldownMonate": 36, "nachRuhestand": true },
+    "optionen": [
+      {"text": "Mitreisen", "effekt": {"cash": -3500, "familie": 4}, "folge": "Drei Wochen, von denen ihr noch lange erzählt."},
+      {"text": "Kurzurlaub in der Nähe", "effekt": {"cash": -600, "familie": 1}, "folge": "Kleiner und günstiger, aber auch eine Pause vom Alltag."}
+    ]
+  },
+  {
+    "id": "heizung-eigenheim",
+    "titel": "Heizungsausfall zu Hause",
+    "text": "Im eigenen Zuhause fällt mitten im Winter die Heizung aus. Der Kessel ist über 20 Jahre alt.",
+    "kategorie": "haushalt",
+    "kostenAmEigenheim": true,
+    "gewicht": 0.8,
+    "bedingung": { "einmalig": false, "cooldownMonate": 120, "jahreszeit": "winter", "mitEigenheim": true, "eigenheimMindestAlter": 20 },
+    "optionen": [
+      {"text": "Reparieren lassen", "effekt": {"cash": -900, "familie": -1}, "folge": "Wieder warm, aber der nächste Ausfall ist nur eine Frage der Zeit."},
+      {"text": "Heizung tauschen, Förderung beantragen", "effekt": {"cash": -9000, "familie": 2}, "folge": "Großer Betrag nach Abzug der Förderung; danach ist Ruhe im Heizungskeller."}
+    ]
+  },
+  {
+    "id": "grundsteuer-bescheid",
+    "titel": "Neuer Grundsteuerbescheid",
+    "text": "Nach der Grundsteuerreform kommt für eines deiner Objekte ein Bescheid mit Nachzahlung. Der angesetzte Bodenwert wirkt hoch.",
+    "kategorie": "objekt",
+    "gewicht": 0.6,
+    "bedingung": { "brauchtObjekt": true, "einmalig": true },
+    "optionen": [
+      {"text": "Nachzahlung leisten", "effekt": {"cash": -650}, "folge": "Erledigt, ohne weiteren Aufwand."},
+      {"text": "Einspruch mit Bodenwertgutachten", "effekt": {"cash": -400, "familie": -1}, "folge": "Das Gutachten kostet, die Nachzahlung fällt kleiner aus; dazu kommt Papierkram."}
+    ]
+  },
+  {
+    "id": "sturmschaden",
+    "titel": "Sturm reißt Ziegel herunter",
+    "text": "Ein Wintersturm hat Ziegel vom Dach geholt. Noch dringt kein Wasser ein, der Eigentümeranteil an der Reparatur liegt bei dir.",
+    "kategorie": "objekt",
+    "gewicht": 0.8,
+    "bedingung": { "brauchtObjekt": true, "einmalig": false, "cooldownMonate": 48, "jahreszeit": "winter" },
+    "optionen": [
+      {"text": "Dachdecker sofort, mit Eilzuschlag", "effekt": {"cash": -1600}, "folge": "Schnell dicht; der Zuschlag schmerzt."},
+      {"text": "Provisorisch abdecken, Reparatur im Frühjahr", "effekt": {"cash": -350, "zustand": -1}, "folge": "Günstig für den Moment, aber Feuchtigkeit hinterlässt Spuren."}
+    ]
+  },
+  {
+    "id": "hitzewelle",
+    "titel": "Hitze in der Wohnung",
+    "text": "In der Hitzewelle steigt die Raumtemperatur auf über 30 Grad. Deine Mieterin bittet um außenliegenden Sonnenschutz.",
+    "kategorie": "objekt",
+    "gewicht": 0.8,
+    "bedingung": { "vermietet": true, "einmalig": false, "cooldownMonate": 48, "jahreszeit": "sommer" },
+    "optionen": [
+      {"text": "Außenjalousien einbauen", "effekt": {"cash": -2400, "mieterZufriedenheit": 0.3}, "folge": "Spürbar kühler; die Mieterin plant zu bleiben."},
+      {"text": "Ventilator und Verdunkelung bezahlen", "effekt": {"cash": -200, "mieterZufriedenheit": 0.05}, "folge": "Eine kleine Geste, die Hitze bleibt."},
+      {"text": "Ablehnen", "effekt": {"mieterZufriedenheit": -0.2, "mieterKonflikt": 0.1}, "folge": "Kostet nichts, aber die Mieterin fühlt sich nicht ernst genommen."}
+    ]
+  },
+  {
+    "id": "winterdienst",
+    "titel": "Mahnung zum Winterdienst",
+    "text": "Die Gemeinde mahnt: Vor dem Haus wurde bei Glätte nicht geräumt. Im Schadensfall haftet der Eigentümer.",
+    "kategorie": "objekt",
+    "gewicht": 0.6,
+    "bedingung": { "brauchtObjekt": true, "einmalig": false, "cooldownMonate": 36, "jahreszeit": "winter" },
+    "optionen": [
+      {"text": "Räumdienst beauftragen", "effekt": {"cash": -450}, "folge": "Ab jetzt zuverlässig geräumt."},
+      {"text": "Selbst räumen", "effekt": {"familie": -2}, "folge": "Spart Geld, kostet aber frühe Wintermorgen."}
+    ]
+  },
+  {
+    "id": "rauchmelder",
+    "titel": "Rauchwarnmelder abgelaufen",
+    "text": "Bei einer Kontrolle fällt auf, dass die Rauchwarnmelder in einem deiner Objekte abgelaufen sind. Der Austausch ist Eigentümerpflicht.",
+    "kategorie": "objekt",
+    "gewicht": 0.6,
+    "bedingung": { "brauchtObjekt": true, "einmalig": true },
+    "optionen": [
+      {"text": "Funkmelder mit Wartungsvertrag", "effekt": {"cash": -380}, "folge": "Rechtssicher dokumentiert, ohne weiteren Aufwand."},
+      {"text": "Einfache Melder selbst montieren", "effekt": {"cash": -90, "familie": -1}, "folge": "Günstig; die jährliche Prüfung bleibt an dir hängen."}
+    ]
+  },
+  {
+    "id": "wallbox-anfrage",
+    "titel": "Wallbox gewünscht",
+    "text": "Dein Mieter fährt elektrisch und möchte am Stellplatz eine Wallbox. Die Kosten trägt er; Zustimmung und Abstimmung mit dem Haus bleiben bei dir.",
+    "kategorie": "mieter",
+    "gewicht": 0.6,
+    "bedingung": { "vermietet": true, "einmalig": true },
+    "optionen": [
+      {"text": "Zustimmen und koordinieren", "effekt": {"cash": -300, "mieterZufriedenheit": 0.3}, "folge": "Etwas Abstimmungsaufwand; der Mieter richtet sich langfristig ein."},
+      {"text": "Hinhalten", "effekt": {"mieterZufriedenheit": -0.2, "mieterKonflikt": 0.2}, "folge": "Eine Zustimmung kann er meist verlangen; das Verhältnis leidet."}
+    ]
+  },
+  {
+    "id": "untervermietung",
+    "titel": "Untervermietung angefragt",
+    "text": "Deine Mieterin möchte ein Zimmer untervermieten, weil sich ihre Lebenslage geändert hat. Bei berechtigtem Interesse hat sie einen Anspruch auf Zustimmung (§ 553 BGB); verhandelbar ist nur ein Zuschlag.",
+    "kategorie": "mieter",
+    "gewicht": 0.7,
+    "bedingung": { "vermietet": true, "einmalig": false, "cooldownMonate": 60 },
+    "optionen": [
+      {"text": "Zustimmen mit Untermietzuschlag", "effekt": {"miete": 40, "mieterZufriedenheit": 0.1}, "folge": "Etwas mehr Miete; die Mieterin bleibt."},
+      {"text": "Ohne Zuschlag zustimmen", "effekt": {"mieterZufriedenheit": 0.3}, "folge": "Großzügig; das Mietverhältnis wird stabiler."}
+    ]
+  },
+  {
+    "id": "mieter-jobverlust",
+    "titel": "Mieter verliert den Job",
+    "text": "Dein Mieter hat seine Stelle verloren und bittet, einen Teil der Miete für drei Monate zu stunden, bis das Arbeitslosengeld läuft.",
+    "kategorie": "mieter",
+    "gewicht": 0.7,
+    "bedingung": { "vermietet": true, "einmalig": false, "cooldownMonate": 72 },
+    "optionen": [
+      {"text": "Stundung gewähren", "effekt": {"mietausfall": 900, "mieterZufriedenheit": 0.4}, "arc": {"id": "stundung", "titel": "Gestundete Miete klären", "nachMonaten": 6, "folgeEventId": "arc-stundung-rueckzahlung", "entscheidung": "Stundung", "mieterGebunden": true}, "folge": "Du streckst 900 € vor; in sechs Monaten wird über die Rückzahlung gesprochen."},
+      {"text": "Auf voller Zahlung bestehen", "effekt": {"mieterZufriedenheit": -0.3, "mieterKonflikt": 0.35}, "folge": "Rechtlich korrekt; ob er zahlen kann, ist offen."},
+      {"text": "Aufhebungsvertrag mit Umzugshilfe", "effekt": {"cash": -1200, "auszug": true}, "folge": "Sauberer Schnitt mit Kosten; danach steht die Wohnung leer."}
+    ]
+  },
+  {
+    "id": "arc-stundung-rueckzahlung",
+    "titel": "Gestundete Miete",
+    "text": "Sechs Monate nach der Stundung hat dein Mieter wieder Arbeit und bietet an, den Rückstand in Raten zu begleichen.",
+    "kategorie": "mieter",
+    "gewicht": 0,
+    "bedingung": { "nurArc": true },
+    "optionen": [
+      {"text": "Rückzahlung annehmen", "effekt": {"rueckstandErstatten": true}, "folge": "Das Geld kommt zurück; das Vertrauen ist gewachsen."},
+      {"text": "Den Rückstand erlassen", "effekt": {"mieterZufriedenheit": 0.4, "familie": 1}, "folge": "Großzügig; der Mieter wird dir lange treu bleiben."}
+    ]
+  },
+  {
+    "id": "mieterverein-auskunft",
+    "titel": "Post vom Mieterverein",
+    "text": "Der Mieterverein bittet im Auftrag deiner Mieterin um Auskunft zur Miethöhe und zur Vormiete (§ 556g BGB).",
+    "kategorie": "mieter",
+    "gewicht": 0.5,
+    "bedingung": { "vermietet": true, "einmalig": false, "cooldownMonate": 60 },
+    "optionen": [
+      {"text": "Vollständig und fristgerecht antworten", "effekt": {"cash": -150, "mieterZufriedenheit": 0.1}, "folge": "Etwas Aufwand mit Unterlagen; danach ist das Thema geklärt."},
+      {"text": "Nicht reagieren", "effekt": {"mieterZufriedenheit": -0.2, "mieterKonflikt": 0.25}, "folge": "Spart Zeit, aber der Ton wird schärfer."}
+    ]
+  }
+]
