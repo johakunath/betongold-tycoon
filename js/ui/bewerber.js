@@ -2,14 +2,14 @@
 // Dossierkarten sichten, einziehen lassen oder weitersuchen (kostet einen
 // Leerstandsmonat). Dossiers sind Hinweise, kein Score (PLAN §5.6).
 
-import { getTenant } from '../content.js?v=61';
+import { getTenant } from '../content.js?v=62';
 import {
   angesetzteMiete, marktmiete, mietpreisbremse, starteVermietung, waehleBewerber,
   vermietungsmodell,
-} from '../tenants.js?v=61';
-import { fmtEUR } from './util.js?v=61';
-import { aktuellerBetrag } from '../preisniveau.js?v=61';
-import { fixkostenMonat, instandhaltungMonat } from '../immobilie.js?v=61';
+} from '../tenants.js?v=62';
+import { fmtEUR } from './util.js?v=62';
+import { aktuellerBetrag } from '../preisniveau.js?v=62';
+import { fixkostenMonat, instandhaltungMonat } from '../immobilie.js?v=62';
 
 let ctx = null;
 let index = -1;

@@ -134,7 +134,10 @@ UI v61 zeigt im Event-Dialog die direkte Wirkung jeder Option als Chips und
 Pool auf 45 Zufallsevents plus 6 Arc-Folgen, inklusive Ruhestands- und
 Eigenheimthemen.
 Save v24 bindet Objektgeschichten optional an das Mietverhältnis.
-Aktuell: `SAVE_VERSION = 24`, `UI_VERSION = 61`.
+UI v62 wählt im Startdialog den „Klassischen Einstieg" vor; die
+Familienstrategie steht als drittes Profil zur Wahl. Kein Profil wird als
+realer Haushalt beschrieben.
+Aktuell: `SAVE_VERSION = 24`, `UI_VERSION = 62`.
 
 Das Spiel ist öffentlich gehostet:
 <https://johakunath.github.io/betongold-tycoon/> (GitHub Pages aus `main`).

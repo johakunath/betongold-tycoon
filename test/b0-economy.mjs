@@ -4,13 +4,13 @@
 // zusätzliche Hürden und sind nicht Teil dieser isolierten Objektmatrix.
 
 import { readFile } from 'node:fs/promises';
-import { newGame } from '../js/state.js?v=61';
-import { setzeInhalte } from '../js/content.js?v=61';
-import { fairerWert } from '../js/market.js?v=61';
+import { newGame } from '../js/state.js?v=62';
+import { setzeInhalte } from '../js/content.js?v=62';
+import { fairerWert } from '../js/market.js?v=62';
 import {
   finanzierungsCashflowPfade, kreditAngebot, nebenkostenFuer,
-} from '../js/finance.js?v=61';
-import { fixkostenMonat, instandhaltungMonat } from '../js/immobilie.js?v=61';
+} from '../js/finance.js?v=62';
+import { fixkostenMonat, instandhaltungMonat } from '../js/immobilie.js?v=62';
 
 const listings = JSON.parse(await readFile(new URL('../data/listings.json', import.meta.url), 'utf8'));
 setzeInhalte({ listings });

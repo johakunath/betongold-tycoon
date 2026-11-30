@@ -83,7 +83,7 @@ gerahmten Wandöffnungen, freie Schwenkbereiche und ansonsten offene Durchgänge
 Unmöblierte Objekte bleiben leer. Ein erster `le-08_saniert`-Versuch ohne Küche
 wurde verworfen und nicht live übernommen. Die ausgewählten Original-PNGs
 bleiben im lokalen Imagegen-Ordner unter
-`C:/Users/Johannes/.codex/generated_images/019f6f5d-a3ba-7f30-bb6d-050a73dfb51d/`;
+`%USERPROFILE%/.codex/generated_images/019f6f5d-a3ba-7f30-bb6d-050a73dfb51d/`;
 live liegen ausschließlich die geprüften 1200×800-WebPs.
 
 ## 2. Wohnungs-/Haus-Cutaways — `assets/cutaway/{id}_{zustand}.webp` (80 final)

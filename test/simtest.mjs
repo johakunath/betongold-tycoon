@@ -5,40 +5,40 @@
 // Bei neuen Systemen (Phase 2+) hier Checks ergänzen.
 
 import { readFile } from 'node:fs/promises';
-import { SAVE_VERSION, DEFAULT_CONFIG } from '../js/config.js?v=61';
-import { newGame, exportString, importString, rngFloat } from '../js/state.js?v=61';
+import { SAVE_VERSION, DEFAULT_CONFIG } from '../js/config.js?v=62';
+import { newGame, exportString, importString, rngFloat } from '../js/state.js?v=62';
 import {
   advanceMonths, alterGenau, gesamtMonate, istImRuhestand,
   lebensendeVorschau, monatsWerte, nettovermoegen,
-} from '../js/engine.js?v=61';
-import { setzeInhalte, getListing, getTenant, getEvent } from '../js/content.js?v=61';
+} from '../js/engine.js?v=62';
+import { setzeInhalte, getListing, getTenant, getEvent } from '../js/content.js?v=62';
 import {
   initialisiereMarkt, sichtbareListings, gebotAbgeben, fairerWert,
   besichtigen, dokumenteAnfordern, gutachterBeauftragen,
-} from '../js/market.js?v=61';
+} from '../js/market.js?v=62';
 import {
   finanzierungsCashflowVorschau, kreditAngebot, kaufeObjekt, restschuldNach, nebenkostenFuer,
   sondertilgen, sondertilgungRahmen, sondertilgungVorschau,
-} from '../js/finance.js?v=61';
+} from '../js/finance.js?v=62';
 import {
   starteVermietung, neueBewerber, waehleBewerber, kannErhoehen, erhoeheMiete, marktmiete,
   mietrechtFuer, angesetzteMiete, vermietungsmodell, starteEigenbedarf, mietpreisbremse, mietspiegelMiete,
   senkeAufZulaessigeMiete,
   zahleEigenbedarfAbfindung,
-} from '../js/tenants.js?v=61';
-import { etfVerkaufVorschau, kaufeEtf, setzeSparplanEtfAnteil, verkaufeEtf } from '../js/etf.js?v=61';
-import { renovierungsOptionen, starteRenovierung } from '../js/renovation.js?v=61';
-import { istErfuellbar, optionWirkungen, resolveEvent } from '../js/events.js?v=61';
-import { kaufeEigenheim, wohnortWechselVorschau } from '../js/eigenheim.js?v=61';
-import { starteVerkauf } from '../js/verkauf.js?v=61';
-import { zieheWartemomente } from '../js/signals.js?v=61';
-import { leerstandsKosten } from '../js/ui/bewerber.js?v=61';
-import { berechneEndauswertung } from '../js/endgame.js?v=61';
-import { initialisiereStartbestand } from '../js/starter.js?v=61';
+} from '../js/tenants.js?v=62';
+import { etfVerkaufVorschau, kaufeEtf, setzeSparplanEtfAnteil, verkaufeEtf } from '../js/etf.js?v=62';
+import { renovierungsOptionen, starteRenovierung } from '../js/renovation.js?v=62';
+import { istErfuellbar, optionWirkungen, resolveEvent } from '../js/events.js?v=62';
+import { kaufeEigenheim, wohnortWechselVorschau } from '../js/eigenheim.js?v=62';
+import { starteVerkauf } from '../js/verkauf.js?v=62';
+import { zieheWartemomente } from '../js/signals.js?v=62';
+import { leerstandsKosten } from '../js/ui/bewerber.js?v=62';
+import { berechneEndauswertung } from '../js/endgame.js?v=62';
+import { initialisiereStartbestand } from '../js/starter.js?v=62';
 import {
   aktuelleAdminWerte, standardAdminWerte, wendeAdminWerteAn, planeAdminWerte,
-} from '../js/admin.js?v=61';
-import { kapitalertragVorschau, kapitalsteuerStatus } from '../js/kapitalsteuer.js?v=61';
+} from '../js/admin.js?v=62';
+import { kapitalertragVorschau, kapitalsteuerStatus } from '../js/kapitalsteuer.js?v=62';
 
 const lade = async (name) =>
   JSON.parse(await readFile(new URL(`../data/${name}`, import.meta.url), 'utf8'));

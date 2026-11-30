@@ -70,11 +70,11 @@ UI, unabhängig vom Arbeitspaket.
 Kurspfad, Dividenden, Content-Loader und aktienspezifische Tests entfernt. Das
 alte Konzept bleibt nur in `IDEEN.md`. Details in `DONE.md`.
 
-## Arbeitspaket J — echtes Familienbild für das Standard-Preset (P2)
+## Arbeitspaket J — echtes Familienbild für das Familien-Preset (P2)
 
 Die Familienkarte auf der Stadtbühne (`index.html:291`) zeigt
 `assets/avatar/t-05.webp` — einen **Mieter**-Avatar aus dem `t-*`-Satz mit einer
-einzelnen Frau. Das Standard-Preset „Familienstrategie mit Puffer"
+einzelnen Frau. Das Familien-Preset „Familienstrategie mit Puffer"
 (`js/config.js`) beschreibt aber zwei Erwachsene und zwei kleine Kinder; Bild
 und Spielstand widersprechen sich.
 

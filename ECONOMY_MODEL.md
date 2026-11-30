@@ -110,7 +110,7 @@ Einnahme ausgewiesen, nie still von den Brutto-Kinderkosten abgezogen.
 Die direkten Monatswerte je Kind steigen sichtbar mit der Lebensphase:
 150 € (0–5), 250 € (6–11), 300 € (12–17) und 400 € (18–26).
 
-Default-Start: 8.300 € Einkommen (4.300 € + 4.000 €), 1.970 € Warmmiete
+Familienstrategie: 8.300 € Einkommen (4.300 € + 4.000 €), 1.970 € Warmmiete
 (1.570 € kalt),
 2.590 € sonstige Lebenshaltung inklusive 900 € gemitteltem Reisebudget und
 300 € direkte Kinder-Zusatzkosten (150 €/Kind für Alter 0–5). Somit 4.860 €
@@ -119,8 +119,7 @@ Kindergeld als Einnahme hinzu; die Start-Sparrate beträgt 3.960 €. Ohne Reise
 liegen die Brutto-Ausgaben bei 3.960 €. Das Reisebudget ist eine transparente
 Teilmenge der Lebenshaltung und wird nicht doppelt abgezogen.
 
-Die frühere 24-Monats-Kalibrierung bleibt als Ursprung des Alltagsblocks
-nachvollziehbar; der Owner-Playtest vom 20.07.2026 setzt für dieses Preset aber
+Der Playtest vom 20.07.2026 setzt für dieses Preset
 bewusst ein niedrigeres Reisebudget von 900 € und rund 300 € direkte Kosten für
 zwei Kleinkinder. Schulalter und Ausbildung/Studium erhöhen den Bedarf über die
 obige Staffel. Wohn- und Grundbedarf steckt weiterhin in Miete und allgemeiner

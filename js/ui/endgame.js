@@ -1,9 +1,9 @@
 ﻿// ui/endgame.js — Screen 9: fünf Scores, Seed-Benchmarks und Timeline.
 
-import { berechneEndauswertung } from '../endgame.js?v=61';
+import { berechneEndauswertung } from '../endgame.js?v=62';
 import {
   fmtEUR, fmtEURSigniert, fmtDatum, fmtProzent, euroModus, euroUmschalterHTML, inAnzeigeEuro,
-} from './util.js?v=61';
+} from './util.js?v=62';
 
 const PHASEN_LABEL = {
   boom: 'Boom — Rückenwind für Märkte',

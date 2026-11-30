@@ -1,8 +1,8 @@
 ﻿// event.js — Screen 8: Event-Modal. Zeigt das Dilemma mit 2–3 Optionen; nach
 // der Wahl die Folge, dann weiter. Blockiert (die Zeit ist ohnehin pausiert).
 
-import { aktivesEventInfo, optionWirkungen, resolveEvent } from '../events.js?v=61';
-import { textInLaufendenEuro } from '../preisniveau.js?v=61';
+import { aktivesEventInfo, optionWirkungen, resolveEvent } from '../events.js?v=62';
+import { textInLaufendenEuro } from '../preisniveau.js?v=62';
 
 let ctx = null;
 

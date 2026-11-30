@@ -5,16 +5,16 @@
 
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { setzeInhalte, getListing } from '../js/content.js?v=61';
-import { newGame } from '../js/state.js?v=61';
-import { initialisiereMarkt, fairerWert } from '../js/market.js?v=61';
-import { nebenkostenFuer, kreditAngebot } from '../js/finance.js?v=61';
-import { kaufeEigenheim } from '../js/eigenheim.js?v=61';
-import { verkaufeEtf } from '../js/etf.js?v=61';
-import { advanceMonths, gesamtMonate } from '../js/engine.js?v=61';
-import { resolveEvent } from '../js/events.js?v=61';
-import { berechneScores } from '../js/endgame.js?v=61';
-import { fixkostenMonat, instandhaltungMonat } from '../js/immobilie.js?v=61';
+import { setzeInhalte, getListing } from '../js/content.js?v=62';
+import { newGame } from '../js/state.js?v=62';
+import { initialisiereMarkt, fairerWert } from '../js/market.js?v=62';
+import { nebenkostenFuer, kreditAngebot } from '../js/finance.js?v=62';
+import { kaufeEigenheim } from '../js/eigenheim.js?v=62';
+import { verkaufeEtf } from '../js/etf.js?v=62';
+import { advanceMonths, gesamtMonate } from '../js/engine.js?v=62';
+import { resolveEvent } from '../js/events.js?v=62';
+import { berechneScores } from '../js/endgame.js?v=62';
+import { fixkostenMonat, instandhaltungMonat } from '../js/immobilie.js?v=62';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const [listings, tenants, events] = await Promise.all(['listings', 'tenants', 'events'].map(async (name) =>

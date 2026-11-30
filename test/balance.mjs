@@ -8,18 +8,18 @@
 // optimale Spielweise; sie zeigen robuste Ausreißer und Richtungen.
 
 import { readFile } from 'node:fs/promises';
-import { newGame } from '../js/state.js?v=61';
-import { setzeInhalte, alleListings } from '../js/content.js?v=61';
+import { newGame } from '../js/state.js?v=62';
+import { setzeInhalte, alleListings } from '../js/content.js?v=62';
 import {
   initialisiereMarkt, sichtbareListings, gebotAbgeben, vergleichsmiete,
   gutachterBeauftragen,
-} from '../js/market.js?v=61';
-import { kreditAngebot, kaufeObjekt, nebenkostenFuer } from '../js/finance.js?v=61';
-import { kaufeEigenheim } from '../js/eigenheim.js?v=61';
-import { starteVermietung, neueBewerber, waehleBewerber } from '../js/tenants.js?v=61';
-import { resolveEvent } from '../js/events.js?v=61';
-import { advanceMonths, gesamtMonate, nettovermoegen } from '../js/engine.js?v=61';
-import { berechneScores } from '../js/endgame.js?v=61';
+} from '../js/market.js?v=62';
+import { kreditAngebot, kaufeObjekt, nebenkostenFuer } from '../js/finance.js?v=62';
+import { kaufeEigenheim } from '../js/eigenheim.js?v=62';
+import { starteVermietung, neueBewerber, waehleBewerber } from '../js/tenants.js?v=62';
+import { resolveEvent } from '../js/events.js?v=62';
+import { advanceMonths, gesamtMonate, nettovermoegen } from '../js/engine.js?v=62';
+import { berechneScores } from '../js/endgame.js?v=62';
 
 const lade = async (name) =>
   JSON.parse(await readFile(new URL(`../data/${name}`, import.meta.url), 'utf8'));

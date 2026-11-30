@@ -1,12 +1,12 @@
 ﻿// marktplatz.js — Screen 2: Exposé-Feed mit Filtern, Favoriten, Vergleich.
 
-import { sichtbareListings, vergleichsmiete, fairerWert, angebotsBestandsmiete } from '../market.js?v=61';
-import { preisniveau } from '../preisniveau.js?v=61';
-import { getListing } from '../content.js?v=61';
-import { bildHTML, cutawayHTML } from '../iso.js?v=61';
-import { fmtEUR, fmtEURSigniert, fmtProzent } from './util.js?v=61';
-import { eigenheimEignung, fixkostenAufschluesselung, instandhaltungMonat, objektartConfig } from '../immobilie.js?v=61';
-import { dealEntscheidung, pruefstand } from '../gameplay.js?v=61';
+import { sichtbareListings, vergleichsmiete, fairerWert, angebotsBestandsmiete } from '../market.js?v=62';
+import { preisniveau } from '../preisniveau.js?v=62';
+import { getListing } from '../content.js?v=62';
+import { bildHTML, cutawayHTML } from '../iso.js?v=62';
+import { fmtEUR, fmtEURSigniert, fmtProzent } from './util.js?v=62';
+import { eigenheimEignung, fixkostenAufschluesselung, instandhaltungMonat, objektartConfig } from '../immobilie.js?v=62';
+import { dealEntscheidung, pruefstand } from '../gameplay.js?v=62';
 
 let ctx = null;
 let filter = { segment: 'alle', mietstatus: 'alle', nurFavoriten: false, sortierung: 'neu' };

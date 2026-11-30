@@ -6,42 +6,15 @@
 export const SAVE_VERSION = 24;
 // UI-/Cache-Version ist unabhängig vom Save-Format. Bei reinen CSS-/UI-Reworks
 // erhöhen, ohne unnötig Spielstände zu migrieren.
-export const UI_VERSION = 61;
+export const UI_VERSION = 62;
 
 // Startlage und Schwierigkeit sind bewusst getrennt. Das Preset beschreibt
 // Haushalt, Vermögensaufteilung und optionale besondere Startbedingungen;
 // die Schwierigkeit skaliert Vermögen,
-// Bankstrenge, Ereignisse und Volatilität. Das Familienprofil ist ein
-// plausibles Spielszenario; der interne Schlüssel bleibt aus Kompatibilität kurz.
+// Bankstrenge, Ereignisse und Volatilität. Alle Profile sind entworfene
+// Spielszenarien; der Startdialog wählt das erste Profil vor. Der interne
+// Schlüssel `heute` bleibt aus Kompatibilität kurz.
 export const START_PRESETS = {
-  heute: {
-    label: 'Familienstrategie mit Puffer',
-    bild: 'assets/scenarios/familienstrategie.webp',
-    kurz: '40 Jahre · Berlin Rand · zwei kleine Kinder',
-    beschreibung: '8.300 € netto + 520 € Kindergeld · 4.860 € Ausgaben inkl. Reisen · 1.970 € warm; je 90.000 € Tagesgeld und ETF.',
-    startAlter: 40,
-    cash: 90000,
-    etf: 90000,
-    kinder: [{ alter: 3.5 }, { alter: 0.6 }],
-    wohnort: 'berlin-rand',
-    haushalt: {
-      nettoEinkommenPerson1: 4300,
-      nettoEinkommenPerson2: 4000,
-      nettoEinkommen: 8300,
-      miete: 1970,              // warm
-      mieteKalt: 1570,
-      lebenshaltung: 2590,      // davon 900 € Reisen; Kinder separat: 300 €
-      reisen: 900,
-      autoAbMonat: 5,          // Kind 2 ist dann erstmals mindestens 1 Jahr alt
-      autoKostenMonat: 600,    // editierbare All-in-Pauschale ab Aktivierung
-      sparplanEtfAnteil: 0.50, // 1.980 € von 3.960 € Start-Sparrate ins echte Depot
-      ausgabenGesamtStart: 4860,
-      ausgabenOhneReisenStart: 3960,
-    },
-    kapital: {
-      tagesgeldZins: 0.02,
-    },
-  },
   klassisch: {
     label: 'Klassischer Einstieg',
     bild: 'assets/scenarios/klassisch.webp',
@@ -64,38 +37,6 @@ export const START_PRESETS = {
       ausgabenGesamtStart: 2200,
       ausgabenOhneReisenStart: 1950,
     },
-  },
-  schuldenberg: {
-    label: 'Viel Bestand, wenig Luft',
-    bild: 'assets/scenarios/schuldenberg.webp',
-    kurz: '45 Jahre · 5 Mietobjekte · 93–97 % finanziert',
-    beschreibung: 'Fünf vermietete Wohnungen, mehr als 1 Mio. € Restschuld und nur 18.000 € Puffer. Für Stresstests und Spaß.',
-    startAlter: 45,
-    cash: 18000,
-    etf: 5000,
-    kinder: [{ alter: 12 }, { alter: 9 }],
-    wohnort: 'berlin-rand',
-    haushalt: {
-      nettoEinkommenPerson1: 7200,
-      nettoEinkommenPerson2: 0,
-      nettoEinkommen: 7200,
-      miete: 1900,
-      mieteKalt: 1500,
-      // Stress-Preset: hoher laufender Familien-/Bestandsaufwand hält den
-      // Haushalt trotz der neuen altersgerechten Kinderstaffel unter Wasser.
-      lebenshaltung: 2600,
-      reisen: 400,
-      sparplanEtfAnteil: 0,
-      ausgabenGesamtStart: 5650,
-      ausgabenOhneReisenStart: 5250,
-    },
-    startbestand: [
-      { listingId: 'bi-01', ltv: 0.96, zins: 0.044, zinsbindungRestJahre: 3 },
-      { listingId: 'bi-03', ltv: 0.94, zins: 0.041, zinsbindungRestJahre: 5 },
-      { listingId: 'br-01', ltv: 0.97, zins: 0.046, zinsbindungRestJahre: 2 },
-      { listingId: 'br-04', ltv: 0.93, zins: 0.039, zinsbindungRestJahre: 6 },
-      { listingId: 'le-01', ltv: 0.95, zins: 0.043, zinsbindungRestJahre: 4 },
-    ],
   },
   handwerker: {
     label: 'Junger Handwerker-Azubi',
@@ -130,6 +71,66 @@ export const START_PRESETS = {
       dauerFaktor: 0.75,
       ueberziehungFaktor: 0.65,
     },
+  },
+  heute: {
+    label: 'Familienstrategie mit Puffer',
+    bild: 'assets/scenarios/familienstrategie.webp',
+    kurz: '40 Jahre · Berlin Rand · zwei kleine Kinder',
+    beschreibung: '8.300 € netto + 520 € Kindergeld · 4.860 € Ausgaben inkl. Reisen · 1.970 € warm; je 90.000 € Tagesgeld und ETF.',
+    startAlter: 40,
+    cash: 90000,
+    etf: 90000,
+    kinder: [{ alter: 3.5 }, { alter: 0.6 }],
+    wohnort: 'berlin-rand',
+    haushalt: {
+      nettoEinkommenPerson1: 4300,
+      nettoEinkommenPerson2: 4000,
+      nettoEinkommen: 8300,
+      miete: 1970,              // warm
+      mieteKalt: 1570,
+      lebenshaltung: 2590,      // davon 900 € Reisen; Kinder separat: 300 €
+      reisen: 900,
+      autoAbMonat: 5,          // Kind 2 ist dann erstmals mindestens 1 Jahr alt
+      autoKostenMonat: 600,    // editierbare All-in-Pauschale ab Aktivierung
+      sparplanEtfAnteil: 0.50, // 1.980 € von 3.960 € Start-Sparrate ins echte Depot
+      ausgabenGesamtStart: 4860,
+      ausgabenOhneReisenStart: 3960,
+    },
+    kapital: {
+      tagesgeldZins: 0.02,
+    },
+  },
+  schuldenberg: {
+    label: 'Viel Bestand, wenig Luft',
+    bild: 'assets/scenarios/schuldenberg.webp',
+    kurz: '45 Jahre · 5 Mietobjekte · 93–97 % finanziert',
+    beschreibung: 'Fünf vermietete Wohnungen, mehr als 1 Mio. € Restschuld und nur 18.000 € Puffer. Für Stresstests und Spaß.',
+    startAlter: 45,
+    cash: 18000,
+    etf: 5000,
+    kinder: [{ alter: 12 }, { alter: 9 }],
+    wohnort: 'berlin-rand',
+    haushalt: {
+      nettoEinkommenPerson1: 7200,
+      nettoEinkommenPerson2: 0,
+      nettoEinkommen: 7200,
+      miete: 1900,
+      mieteKalt: 1500,
+      // Stress-Preset: hoher laufender Familien-/Bestandsaufwand hält den
+      // Haushalt trotz der neuen altersgerechten Kinderstaffel unter Wasser.
+      lebenshaltung: 2600,
+      reisen: 400,
+      sparplanEtfAnteil: 0,
+      ausgabenGesamtStart: 5650,
+      ausgabenOhneReisenStart: 5250,
+    },
+    startbestand: [
+      { listingId: 'bi-01', ltv: 0.96, zins: 0.044, zinsbindungRestJahre: 3 },
+      { listingId: 'bi-03', ltv: 0.94, zins: 0.041, zinsbindungRestJahre: 5 },
+      { listingId: 'br-01', ltv: 0.97, zins: 0.046, zinsbindungRestJahre: 2 },
+      { listingId: 'br-04', ltv: 0.93, zins: 0.039, zinsbindungRestJahre: 6 },
+      { listingId: 'le-01', ltv: 0.95, zins: 0.043, zinsbindungRestJahre: 4 },
+    ],
   },
 };
 
@@ -204,7 +205,7 @@ export const DEFAULT_CONFIG = {
       { bisAlter: 26, kosten: 400 },  // Ausbildung/Studium: höherer Unterstützungsbedarf
     ],
     auszugsAlter: 27,
-    kindergeldProKind: 260,       // €/Monat je Kind, feste Owner-Szenarioannahme
+    kindergeldProKind: 260,       // €/Monat je Kind, Szenarioannahme
     kindergeldBisAlter: 25,       // bis zum 25. Geburtstag (§ 32 Abs. 4 EStG, Kind in Ausbildung), danach 0 €
     // Relative Medianlohn-Struktur der Regionen. Das Startprofil bildet den
     // aktuellen Wohn-/Arbeitsort ab; ein Eigenheim-Umzug skaliert beide

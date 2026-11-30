@@ -2,9 +2,9 @@
 // Die laufenden Kosten nutzt engine.tick über finance.tickObjekt; das Modul
 // kapselt den Nutzungswechsel und die Familienwirkung. DOM-frei.
 
-import { kaufeObjekt } from './finance.js?v=61';
-import { eigenheimEignung, fixkostenMonat, instandhaltungMonat } from './immobilie.js?v=61';
-import { getListing } from './content.js?v=61';
+import { kaufeObjekt } from './finance.js?v=62';
+import { eigenheimEignung, fixkostenMonat, instandhaltungMonat } from './immobilie.js?v=62';
+import { getListing } from './content.js?v=62';
 
 export function wohnortWechselVorschau(state, listing) {
   const ziel = listing.segment;

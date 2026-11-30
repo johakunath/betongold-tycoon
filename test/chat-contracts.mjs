@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_CONFIG, SAVE_VERSION, START_PRESETS, UI_VERSION } from '../js/config.js?v=61';
-import { meldungMeta } from '../js/ui/meldungen.js?v=61';
+import { DEFAULT_CONFIG, SAVE_VERSION, START_PRESETS, UI_VERSION } from '../js/config.js?v=62';
+import { meldungMeta } from '../js/ui/meldungen.js?v=62';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const lies = (datei) => fs.readFileSync(path.join(root, datei), 'utf8');
@@ -58,7 +58,7 @@ function vertrag(name, pruefung) {
 
 vertrag('Versionen und Wegwerf-Saves', () => {
   assert.equal(SAVE_VERSION, 24);
-  assert.equal(UI_VERSION, 61);
+  assert.equal(UI_VERSION, 62);
   assert.match(state, /Versionskonflikt|Version/);
   assert.doesNotMatch(state, /(?:export\s+)?function\s+migrier/i);
   assert.match(state, /statt Migrationscode mitzuschleppen/);
@@ -99,7 +99,7 @@ vertrag('Handlungskette belohnt Prüfung, Beobachten und guten Weggang', () => {
 });
 
 vertrag('Vier getrennte Startlagen mit neutralem Familiennamen', () => {
-  assert.deepEqual(Object.keys(START_PRESETS), ['heute', 'klassisch', 'schuldenberg', 'handwerker']);
+  assert.deepEqual(Object.keys(START_PRESETS), ['klassisch', 'handwerker', 'heute', 'schuldenberg']);
   assert.equal(START_PRESETS.heute.label, 'Familienstrategie mit Puffer');
   assert.equal(START_PRESETS.heute.startAlter, 40);
   assert.equal(START_PRESETS.heute.cash, 90000);
@@ -176,8 +176,8 @@ vertrag('Cashflow-Details, Benachrichtigungen und kompaktes Spielmenü', () => {
   assert.match(shell, /Math\.max\(0, log\.length - 40\)/);
   assert.match(shell, /<time datetime=/);
   assert.match(shell, /meldungMeta/);
-  assert.match(shell, /from '\.\/meldungen\.js\?v=61'/);
-  assert.match(karte, /from '\.\/meldungen\.js\?v=61'/);
+  assert.match(shell, /from '\.\/meldungen\.js\?v=62'/);
+  assert.match(karte, /from '\.\/meldungen\.js\?v=62'/);
   assert.match(karte, /meldung-\$\{meta\.klasse\}[\s\S]*meldung-symbol[\s\S]*meta\.symbol/);
   assert.match(meldungen, /export function meldungMeta/);
   assert.match(shell, /data-meldung-index/);
@@ -456,9 +456,10 @@ vertrag('Langfristige Ideen bleiben vertagt; Katalog und Finalassets sind abgesc
   }
 });
 
-vertrag('Aktuelle Unterlagen enthalten weder Marina noch private Presetbenennung', () => {
+vertrag('Aktuelle Unterlagen enthalten weder private Namen noch private Presetbenennung', () => {
   const aktuell = [plan, roadmap, handover, readme, architektur, html, shell].join('\n');
-  assert.doesNotMatch(aktuell, /Marina/);
+  // Der geschützte Vorname steht bewusst nicht im Klartext im öffentlichen Repo.
+  assert.doesNotMatch(aktuell, new RegExp(Buffer.from('TWFyaW5h', 'base64').toString()));
   assert.doesNotMatch(aktuell, /Unsere Lage heute/);
 });
 
@@ -468,7 +469,8 @@ vertrag('Aktuelle Unterlagen enthalten weder Marina noch private Presetbenennung
 vertrag('Startlagen werden nirgends als realer Haushalt ausgewiesen', () => {
   const oeffentlich = [plan, roadmap, handover, readme, architektur, html, lies('CLAUDE.md'),
     lies('DECISIONS.md'), lies('PLAYTEST.md')].join('\n');
-  assert.doesNotMatch(oeffentlich, /reale[snr]?\s+Familien(preset|lage)/i);
+  assert.doesNotMatch(oeffentlich, /reale[snr]?\s+(\S+\s+)?Familien(preset|lage|profil|situation)/i);
+  assert.doesNotMatch(lies('ECONOMY_MODEL.md') + lies('ASSET_MANIFEST.md'), /Owner-Familie|C:\/Users\/[A-Z]/);
   assert.doesNotMatch(oeffentlich, /Familie des Owners/i);
   assert.doesNotMatch(oeffentlich, /Owner-Auswertung/i);
   assert.doesNotMatch(oeffentlich, /privates?\s+Entscheidungs-Labor/i);

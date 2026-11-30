@@ -1,13 +1,13 @@
 ﻿// shell.js — Topbar (Datum, Geschwindigkeit, Menü), Dialoge (Neues Spiel,
 // Spielstände, Kampagnenende) und Toasts. Spiel-Logik lebt in main.js.
 
-import { DEFAULT_CONFIG, START_PRESETS } from '../config.js?v=61';
-import { listSaves } from '../state.js?v=61';
-import { datum, alter, istImRuhestand, monatsWerte } from '../engine.js?v=61';
-import { fixkostenMonat, instandhaltungMonat } from '../immobilie.js?v=61';
-import { fmtEUR, fmtDatum } from './util.js?v=61';
-import { haushaltsUeberschussMonat } from './kennzahlen.js?v=61';
-import { meldungMeta } from './meldungen.js?v=61';
+import { DEFAULT_CONFIG, START_PRESETS } from '../config.js?v=62';
+import { listSaves } from '../state.js?v=62';
+import { datum, alter, istImRuhestand, monatsWerte } from '../engine.js?v=62';
+import { fixkostenMonat, instandhaltungMonat } from '../immobilie.js?v=62';
+import { fmtEUR, fmtDatum } from './util.js?v=62';
+import { haushaltsUeberschussMonat } from './kennzahlen.js?v=62';
+import { meldungMeta } from './meldungen.js?v=62';
 
 let app = null; // Callbacks aus main.js
 

@@ -3,6 +3,12 @@
 Kompaktes, chronologisches Log. Ältere Einträge sind verdichtet; Details
 bleiben in `DECISIONS.md` und den Fachdocs nachvollziehbar.
 
+## 2026-11-30
+
+- **UI v62: neutrales Standardprofil.** „Klassischer Einstieg" ist vorausgewählt,
+  die Familienstrategie steht unverändert an dritter Stelle. Docs und
+  Datenschutz-Verträge entsprechend nachgezogen.
+
 ## 2026-10-09 (2)
 
 - **Content-Paket Ereignisse (54 statt 34).** 19 neue Zufallsevents für

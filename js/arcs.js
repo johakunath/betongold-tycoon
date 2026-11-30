@@ -1,6 +1,6 @@
 ﻿// arcs.js — terminierte, RNG-freie Folgekapitel zu echten Evententscheidungen.
 
-import { getEvent } from './content.js?v=61';
+import { getEvent } from './content.js?v=62';
 
 // Kennung eines konkreten Mietverhältnisses (Dossier + Einzugsmonat), damit
 // mietergebundene Geschichten nicht beim Nachmieter weiterlaufen.

@@ -1,10 +1,10 @@
 ﻿// events.js — Dilemma-Events: monatlicher Roll (feste RNG-Position im Tick)
 // und Auflösung ohne RNG. Formeln: ECONOMY_MODEL §18. DOM-frei.
 
-import { rngFloat, zahleReparatur } from './state.js?v=61';
-import { alleEvents, getEvent, getListing } from './content.js?v=61';
-import { planeObjektArc, schliesseAktivenArc } from './arcs.js?v=61';
-import { aktuellerBetrag, textInLaufendenEuro } from './preisniveau.js?v=61';
+import { rngFloat, zahleReparatur } from './state.js?v=62';
+import { alleEvents, getEvent, getListing } from './content.js?v=62';
+import { planeObjektArc, schliesseAktivenArc } from './arcs.js?v=62';
+import { aktuellerBetrag, textInLaufendenEuro } from './preisniveau.js?v=62';
 
 function kalendermonat(state) {
   return ((state.config.zeit.startMonat - 1 + state.monat) % 12) + 1;

@@ -2,10 +2,10 @@
 // Läuft nach market.initialisiereMarkt(), damit Listingdaten, Mängel und
 // Feedstatus existieren. DOM-frei und vollständig im Save abbildbar.
 
-import { getListing } from './content.js?v=61';
-import { fairerWert } from './market.js?v=61';
-import { kaufeObjekt, nebenkostenFuer } from './finance.js?v=61';
-import { initialisiereTurnaround } from './turnaround.js?v=61';
+import { getListing } from './content.js?v=62';
+import { fairerWert } from './market.js?v=62';
+import { kaufeObjekt, nebenkostenFuer } from './finance.js?v=62';
+import { initialisiereTurnaround } from './turnaround.js?v=62';
 
 export function initialisiereStartbestand(state) {
   if (state.startbestandInitialisiert) return { angewendet: false, anzahl: 0 };

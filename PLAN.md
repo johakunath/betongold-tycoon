@@ -27,8 +27,8 @@ Designpfeiler:
 4. Opportunitätskosten bleiben als Welt-ETF-Linie sichtbar. Das ETF-Depot kann
    gekauft, bespart und verkauft werden, ohne den Immobilienkern durch
    Einzelaktienhandel zu verwässern.
-5. Annahmen sind zentral konfigurierbar, aber der Default bildet die reale
-   Familiensituation ab und wird nicht zugunsten eines schöneren Ergebnisses
+5. Annahmen sind zentral konfigurierbar; die Startprofile sind plausible,
+   entworfene Szenarien und werden nicht zugunsten eines schöneren Ergebnisses
    optimiert.
 
 ## Start, Welt und Ziel
@@ -37,12 +37,12 @@ Startlage und Schwierigkeit werden getrennt gewählt.
 
 | Startpreset | Alter | Netto/Monat | Ausgaben/Monat | Tagesgeld | ETF | Kinder | Besonderheit |
 |---|---:|---:|---:|---:|---:|---|---|
-| Familienstrategie mit Puffer (Default) | 40 | 8.300 € + 520 € Kindergeld | 4.860 € | 90.000 € | 90.000 € | 3,5 und 0,6 | reales 24-Monats-Familienprofil; Auto ab Monat 5 |
-| Klassischer Einstieg | 30 | 3.200 € | 2.200 € | 35.000 € | 5.000 € | keine | alleinstehender Aufbau |
-| Viel Bestand, wenig Luft | 45 | 7.200 € | 5.050 € | 18.000 € | 5.000 € | 12 und 9 | 5 vermietete Objekte, 93–97 % LTV |
+| Klassischer Einstieg (vorausgewählt) | 30 | 3.200 € | 2.200 € | 35.000 € | 5.000 € | keine | alleinstehender Aufbau |
 | Junger Handwerker-Azubi | 17 | 1.100 € | 930 € | 2.500 € | 0 € | keine | Gesellenlohn nach 3 Jahren, Handwerksbonus |
+| Familienstrategie mit Puffer | 40 | 8.300 € + 520 € Kindergeld | 4.860 € | 90.000 € | 90.000 € | 3,5 und 0,6 | Familienszenario mit zwei Kleinkindern; Auto ab Monat 5 |
+| Viel Bestand, wenig Luft | 45 | 7.200 € | 5.050 € | 18.000 € | 5.000 € | 12 und 9 | 5 vermietete Objekte, 93–97 % LTV |
 
-Beim Default sind 1.970 € Warmmiete (1.570 € kalt) und 2.590 € Lebenshaltung
+In der Familienstrategie sind 1.970 € Warmmiete (1.570 € kalt) und 2.590 € Lebenshaltung
 enthalten, davon 900 € Reisen als Monatsdurchschnitt. Die Kinder werden mit
 zusammen 300 € direkten Zusatzkosten (2 × 150 € in der ersten Altersstufe)
 separat ausgewiesen; Wohnen und Grundbedarf stecken bereits im Haushalt. Damit

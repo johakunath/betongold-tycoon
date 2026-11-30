@@ -1,7 +1,7 @@
 ﻿// ui/verkaufen.js — kompakte, bestätigte Verkaufsentscheidung für Screen 7.
 
-import { verkaufsVorschau, starteVerkauf } from '../verkauf.js?v=61';
-import { fmtEUR } from './util.js?v=61';
+import { verkaufsVorschau, starteVerkauf } from '../verkauf.js?v=62';
+import { fmtEUR } from './util.js?v=62';
 
 let ctx = null;
 let ziel = null;

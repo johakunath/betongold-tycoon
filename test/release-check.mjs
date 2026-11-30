@@ -5,7 +5,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_CONFIG, SAVE_VERSION, UI_VERSION, START_PRESETS } from '../js/config.js?v=61';
+import { DEFAULT_CONFIG, SAVE_VERSION, UI_VERSION, START_PRESETS } from '../js/config.js?v=62';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 let fehler = 0;
@@ -83,7 +83,7 @@ for (const name of ['listings', 'tenants', 'events']) {
 
 const presetIds = Object.keys(START_PRESETS);
 const listingIds = new Set((daten.listings || []).map((listing) => listing.id));
-check(JSON.stringify(presetIds) === JSON.stringify(['heute', 'klassisch', 'schuldenberg', 'handwerker'])
+check(JSON.stringify(presetIds) === JSON.stringify(['klassisch', 'handwerker', 'heute', 'schuldenberg'])
   && START_PRESETS.schuldenberg.startbestand.length === 5
   && START_PRESETS.schuldenberg.startbestand.every((objekt) => listingIds.has(objekt.listingId))
   && START_PRESETS.handwerker.beruf.handwerklich

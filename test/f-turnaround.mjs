@@ -4,19 +4,19 @@
 
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { newGame, exportString, importString } from '../js/state.js?v=61';
-import { setzeInhalte } from '../js/content.js?v=61';
-import { initialisiereMarkt } from '../js/market.js?v=61';
-import { initialisiereStartbestand } from '../js/starter.js?v=61';
-import { kannErhoehen, erhoeheMiete } from '../js/tenants.js?v=61';
-import { advanceMonths } from '../js/engine.js?v=61';
-import { resolveEvent } from '../js/events.js?v=61';
-import { starteVerkauf } from '../js/verkauf.js?v=61';
-import { haushaltsUeberschussMonat } from '../js/ui/kennzahlen.js?v=61';
+import { newGame, exportString, importString } from '../js/state.js?v=62';
+import { setzeInhalte } from '../js/content.js?v=62';
+import { initialisiereMarkt } from '../js/market.js?v=62';
+import { initialisiereStartbestand } from '../js/starter.js?v=62';
+import { kannErhoehen, erhoeheMiete } from '../js/tenants.js?v=62';
+import { advanceMonths } from '../js/engine.js?v=62';
+import { resolveEvent } from '../js/events.js?v=62';
+import { starteVerkauf } from '../js/verkauf.js?v=62';
+import { haushaltsUeberschussMonat } from '../js/ui/kennzahlen.js?v=62';
 import {
   bankAnpassungVorschau, objektCashflow, portfolioTriage,
   stabilisierungsLinien, wendeBankAnpassungAn,
-} from '../js/turnaround.js?v=61';
+} from '../js/turnaround.js?v=62';
 
 const lade = async (name) => JSON.parse(await readFile(new URL(`../data/${name}`, import.meta.url), 'utf8'));
 setzeInhalte({

@@ -1,8 +1,16 @@
 # HANDOVER.md — aktueller Projektstand
 
-**Stand:** 09.10.2026 (Save v24 / UI v61 — Event-Wirkungs-Chips, Content-Paket)
+**Stand:** 30.11.2026 (Save v24 / UI v62 — neutrales Standardprofil)
 
-**Versionen:** SAVE_VERSION = 24, UI_VERSION = 61
+**Versionen:** SAVE_VERSION = 24, UI_VERSION = 62
+
+## UI v62 — neutrales Standardprofil (30.11.2026)
+
+- `START_PRESETS` in der Reihenfolge `klassisch`, `handwerker`, `heute`,
+  `schuldenberg`; der Startdialog wählt das erste Profil vor. Werte der Profile
+  unverändert. `newGame()` behält intern den Fallback `heute` (Tests/Balance).
+- Öffentliche Docs beschreiben kein Profil als realen Haushalt;
+  `chat-contracts.mjs` prüft das jetzt breiter, der Browser-Smoke die Vorauswahl.
 
 ## UI v61 — Event-Wirkungs-Chips und Content-Paket (09.10.2026)
 

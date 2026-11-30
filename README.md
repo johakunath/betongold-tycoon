@@ -8,7 +8,8 @@ als unterschiedliche Vermögens- und Risikoformen nebeneinander. Freiwillige
 3–8-Jahres-Ziele, mehrmonatige Objektgeschichten sowie Arbeits- und
 Familienmodelle verbinden einzelne Monatsentscheidungen zu längeren Verläufen.
 
-Das Standardprofil „Familienstrategie mit Puffer“ startet mit Alter 40,
+Vorausgewählt ist der „Klassische Einstieg“ (30 Jahre, alleinstehend). Die
+„Familienstrategie mit Puffer“ startet mit Alter 40,
 zwei jungen Kindern, 4.300 € + 4.000 € Arbeitsnetto sowie je 90.000 € Tagesgeld
 und verkaufbarem ETF-Depot. Die monatliche Sparrate wird hälftig auf Depot und
 Tagesgeld verteilt; das Tagesgeld bringt 2 % p.a. Daneben gibt es den

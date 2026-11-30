@@ -225,6 +225,7 @@ async function main() {
       .every((bild) => bild.complete && bild.naturalWidth >= 600)`, 'Presetbilder');
     const presetVertrag = await auswerten(`(() => {
       const inputs = [...document.querySelectorAll('#preset-optionen input[name="startPreset"]')];
+      const vorausgewaehlt = inputs.find((input) => input.checked)?.value;
       const handwerker = inputs.find((input) => input.value === 'handwerker');
       handwerker.click();
       const handwerkerVorschau = document.querySelector('#start-vorschau').textContent;
@@ -234,6 +235,7 @@ async function main() {
       const karten = [...document.querySelectorAll('#preset-optionen .preset-option')];
       return {
         anzahl: inputs.length,
+        vorausgewaehlt,
         werte: inputs.map((input) => input.value),
         bilder: [...document.querySelectorAll('#preset-optionen .preset-bild')]
           .filter((bild) => bild.complete && bild.naturalWidth >= 600).length,
@@ -278,8 +280,8 @@ async function main() {
         dialogOhneQuerScroll: document.querySelector('#dlg-neu').scrollWidth <= document.querySelector('#dlg-neu').clientWidth + 1,
       };
     })()`);
-    if (presetVertrag.anzahl !== 4 ||
-        JSON.stringify(presetVertrag.werte) !== JSON.stringify(['heute', 'klassisch', 'schuldenberg', 'handwerker']) ||
+    if (presetVertrag.anzahl !== 4 || presetVertrag.vorausgewaehlt !== 'klassisch' ||
+        JSON.stringify(presetVertrag.werte) !== JSON.stringify(['klassisch', 'handwerker', 'heute', 'schuldenberg']) ||
         presetVertrag.bilder !== 4 || !presetVertrag.neutralerName ||
         presetVertrag.schwierigkeit !== 'normal' || !presetVertrag.handwerker || !presetVertrag.schulden ||
         !presetVertrag.lebensphasen || presetVertrag.startfelder !== 17 || !presetVertrag.startTrennung ||
@@ -1294,12 +1296,12 @@ async function main() {
     // Lebensphasen auch im echten Renderpfad: Ruhestands-HUD und private
     // Endbilanz werden mit einem isolierten deterministischen Teststate gezeigt.
     const lebensphasenUi = await auswerten(`(async () => {
-      const { newGame } = await import('/js/state.js?v=61');
-      const { initialisiereMarkt } = await import('/js/market.js?v=61');
-      const { advanceMonths } = await import('/js/engine.js?v=61');
-      const { resolveEvent } = await import('/js/events.js?v=61');
-      const { updateHud } = await import('/js/ui/shell.js?v=61');
-      const { zeigeEnde } = await import('/js/ui/endgame.js?v=61');
+      const { newGame } = await import('/js/state.js?v=62');
+      const { initialisiereMarkt } = await import('/js/market.js?v=62');
+      const { advanceMonths } = await import('/js/engine.js?v=62');
+      const { resolveEvent } = await import('/js/events.js?v=62');
+      const { updateHud } = await import('/js/ui/shell.js?v=62');
+      const { zeigeEnde } = await import('/js/ui/endgame.js?v=62');
       const rente = newGame({ seedText: 'browser-rente' });
       rente.monat = (rente.config.zeit.rentenAlter - rente.config.zeit.startAlter) * 12;
       updateHud(rente, 0);
